@@ -1,0 +1,51 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0F172A; /* Slate Blue */
+    color: #F1F5F9; /* Light Slate */
+    transition: background-color 0.5s, color 0.5s;
+}
+body.light-mode {
+    background-color: #F1F5F9;
+    color: #0F172A;
+}
+.text-accent { color: #38BDF8; /* Sky Blue */ }
+.bg-accent { background-color: #38BDF8; }
+.bg-primary { background-color: #0F172A; }
+.bg-secondary { background-color: #1E293B; }
+body.light-mode .bg-primary { background-color: #F1F5F9; }
+body.light-mode .bg-secondary { background-color: #E5E7EB; }
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: #38BDF8;
+    transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link:focus::after {
+    width: 100%;
+}
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+.social-icon {
+    transition: transform 0.3s ease;
+}
+.social-icon:hover {
+    transform: scale(1.2);
+}
+body.light-mode .light-toggle-text { display: inline; }
+body:not(.light-mode) .dark-toggle-text { display: inline; }
+body.light-mode .dark-toggle-text, body:not(.light-mode) .light-toggle-text {
+    display: none;
+}
